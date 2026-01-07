@@ -1,12 +1,147 @@
-
 <!DOCTYPE html>
 <html>
 <head>
-  <title>Binary Search C Program</title>
+    <title>DS Lab – Binary Search Program</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            margin: 20px;
+        }
+        h1, h2 {
+            text-align: center;
+        }
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        pre {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            font-size: 14px;
+        }
+        iframe {
+            width: 100%;
+            height: 650px;
+            border: none;
+            margin-top: 20px;
+        }
+        a {
+            color: #0066cc;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        .download {
+            text-align: center;
+            margin-top: 10px;
+        }
+    </style>
 </head>
 <body>
-  <h1>Binary Search in C</h1>
-  <p>Click below to view/download the PDF:</p>
-  <a href="Binary_Search_C_Program.pdf">Download PDF</a>
+
+<h1>📘 Data Structures Lab</h1>
+<h2>Binary Search – Iterative & Recursive</h2>
+
+<div class="container">
+
+<h3>Problem Statement</h3>
+<p>
+Write a C program to implement iterative and recursive binary search algorithms.
+Define and use a macro to compare two integers.
+</p>
+
+<h3>C Program</h3>
+
+<pre>
+#include &lt;stdio.h&gt;
+#define COMPARE(a, b) ((a) - (b))  
+
+int recursiveBinarySearch(int arr[], int left, int right, int key)
+{
+    if (left &lt;= right)
+    {
+        int mid = left + (right - left) / 2;
+        int cmp = COMPARE(arr[mid], key);
+
+        printf("Recursive Step -&gt; left: %d, right: %d, mid: %d, arr[mid]: %d\n",
+               left, right, mid, arr[mid]);
+
+        if (cmp == 0)
+            return mid;
+        else if (cmp &gt; 0)
+            return recursiveBinarySearch(arr, left, mid - 1, key);
+        else
+            return recursiveBinarySearch(arr, mid + 1, right, key);
+    }
+    return -1;
+}
+
+int iterativeBinarySearch(int arr[], int n, int key)
+{
+    int left = 0, right = n - 1;
+
+    while (left &lt;= right)
+    {
+        int mid = left + (right - left) / 2;
+        int cmp = COMPARE(arr[mid], key);
+
+        printf("Iterative Step -&gt; left: %d, right: %d, mid: %d, arr[mid]: %d\n",
+               left, right, mid, arr[mid]);
+
+        if (cmp == 0)
+            return mid;
+        else if (cmp &gt; 0)
+            right = mid - 1;
+        else
+            left = mid + 1;
+    }
+    return -1;
+}
+
+int main()
+{
+    int arr[] = {2, 5, 8, 12, 16, 23, 38, 45, 56, 72, 91};
+    int n = sizeof(arr) / sizeof(arr[0]);
+    int key;
+
+    printf("Enter element to search: ");
+    scanf("%d", &key);
+
+    printf("\n--- Iterative Binary Search Trace ---\n");
+    int result_iter = iterativeBinarySearch(arr, n, key);
+
+    if (result_iter != -1)
+        printf("Iterative: Element %d found at index %d\n", key, result_iter);
+    else
+        printf("Iterative: Element %d not found\n", key);
+
+    printf("\n--- Recursive Binary Search Trace ---\n");
+    int result_rec = recursiveBinarySearch(arr, 0, n - 1, key);
+
+    if (result_rec != -1)
+        printf("Recursive: Element %d found at index %d\n", key, result_rec);
+    else
+        printf("Recursive: Element %d not found\n", key);
+
+    return 0;
+}
+</pre>
+
+<h3>Full Lab PDF</h3>
+
+<iframe src="Ds%20lap%20pragrams.pdf"></iframe>
+
+<div class="download">
+    <a href="Ds%20lap%20pragrams.pdf" download>⬇ Download PDF</a>
+</div>
+
+</div>
+
 </body>
 </html>
